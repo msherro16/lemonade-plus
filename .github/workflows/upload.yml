@@ -45,6 +45,8 @@ jobs:
           debsign -k $GPG_KEY_ID *.changes
 
       - name: Upload to PPA
+        env:
+          TARGET: ${{ inputs.target }}
         run: |
-          echo "Uploading to ${{ inputs.target }}..."
-          dput ${{ inputs.target }} *.changes
+          echo "Uploading to $TARGET..."
+          dput $TARGET *.changes
